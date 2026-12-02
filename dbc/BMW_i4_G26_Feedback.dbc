@@ -1,0 +1,316 @@
+VERSION "BMW i4 G26 charging inlet; SWFK003.179.001; community reconstruction; 2026-10-15"
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Tester ILD
+
+
+BO_ 353 ILD_Announcement_161_Raw: 8 ILD
+ SG_ Byte7Raw : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte6Raw : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte5Raw : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte4Raw : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte3Raw : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte2Raw : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte1Raw : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte0Raw : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 356 ILD_Announcement_164_Raw: 8 ILD
+ SG_ Byte7Raw : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte6Raw : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte5Raw : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte4Raw : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte3Raw : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte2Raw : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte1Raw : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Byte0Raw : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 501 ILD_TemperaturesGroup1: 8 ILD
+ SG_ Padding62 : 62|2@1+ (1,0) [0|3] ""  Tester
+ SG_ ContactTemperature0 : 52|10@1+ (0.5,-45) [-45|205] "degC"  Tester
+ SG_ ContactTemperature1 : 42|10@1+ (0.5,-45) [-45|205] "degC"  Tester
+ SG_ ContactTemperature3 : 32|10@1+ (0.5,-45) [-45|205] "degC"  Tester
+ SG_ ContactTemperature2 : 22|10@1+ (0.5,-45) [-45|205] "degC"  Tester
+ SG_ Padding16 : 16|6@1+ (1,0) [0|63] ""  Tester
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  Tester
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] ""  Tester
+ SG_ CRC8 : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 507 ILD_TemperaturesGroup2: 5 ILD
+ SG_ ContactTemperature0 : 30|10@1+ (0.5,-45) [-45|205] "degC"  Tester
+ SG_ Padding26 : 26|4@1+ (1,0) [0|15] ""  Tester
+ SG_ ContactTemperature1 : 16|10@1+ (0.5,-45) [-45|205] "degC"  Tester
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  Tester
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] ""  Tester
+ SG_ CRC8 : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 770 ILD_CCSLockTrace: 8 ILD
+ SG_ AliveCounter : 60|4@1+ (1,0) [0|15] ""  Tester
+ SG_ Padding48 : 48|12@1+ (1,0) [0|4095] ""  Tester
+ SG_ Trace4Raw : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace3Raw : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace2Raw : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace1Raw : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace0Raw : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ PositionSensorDutyCycle : 0|8@1+ (0.5,0) [0|100] "%"  Tester
+
+BO_ 801 ILD_FlapMotorTrace: 8 ILD
+ SG_ Padding56 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace5Raw : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace4Raw : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace3Raw : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace2Raw : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace1Raw : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Trace0Raw : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Padding4 : 4|4@1+ (1,0) [0|15] ""  Tester
+ SG_ AliveCounter : 0|4@1+ (1,0) [0|15] ""  Tester
+
+BO_ 995 ILD_ReceiveDiagnostics: 8 ILD
+ SG_ Padding20 : 20|44@1+ (1,0) [0|17592186044415] ""  Tester
+ SG_ SensorCodeRaw : 16|4@1+ (1,0) [0|15] ""  Tester
+ SG_ RepeatedCounterErrorMask : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ PayloadCRCErrorMask : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 1000 ILD_FlapStatus: 8 ILD
+ SG_ Padding28 : 28|36@1+ (1,0) [0|68719476735] ""  Tester
+ SG_ AuxCodeRaw : 24|4@1+ (1,0) [0|15] ""  Tester
+ SG_ MotorCodeRaw : 20|4@1+ (1,0) [0|15] ""  Tester
+ SG_ SensorCodeRaw : 16|4@1+ (1,0) [0|15] ""  Tester
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  Tester
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] ""  Tester
+ SG_ CRC8 : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 1006 ILD_AuxOutputStatus: 4 ILD
+ SG_ Padding7 : 7|25@1+ (1,0) [0|33554431] ""  Tester
+ SG_ ControlCodeRaw : 4|3@1+ (1,0) [0|7] ""  Tester
+ SG_ StatusCodeRaw : 0|4@1+ (1,0) [0|15] ""  Tester
+
+BO_ 1012 ILD_CCSLockStatus: 4 ILD
+ SG_ Padding28 : 28|4@1+ (1,0) [0|15] ""  Tester
+ SG_ Flag1Raw : 26|2@1+ (1,0) [0|3] ""  Tester
+ SG_ Flag0Raw : 24|2@1+ (1,0) [0|3] ""  Tester
+ SG_ LockFeedback : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  Tester
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] ""  Tester
+ SG_ CRC8 : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 1794 ILD_ServiceResponse_Mode1_5: 8 ILD
+ SG_ BD68_Stale99_5 m153 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_5 m254 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_5 m253 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusByte7_FirmwareDependent m100 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_5 m3 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_5 m2 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_5 m1 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppVersion2 m0 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusCounterMSBXorFlag m100 : 55|1@1+ (1,0) [0|1] ""  Tester
+ SG_ BD68_Stale99_4 m153 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_4 m254 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_4 m253 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusCounterLow7 m100 : 48|7@1+ (1,0) [0|127] ""  Tester
+ SG_ StaleAfter03_4 m3 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_4 m2 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_4 m1 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppVersion1 m0 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BD68_Stale99_3 m153 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_3 m254 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_3 m253 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppStatic24 m252 : 40|24@1+ (1,0) [0|16777215] ""  Tester
+ SG_ StatusRaw3 m100 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_3 m3 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_3 m2 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_3 m1 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppVersion0 m0 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BD68_Stale99_2 m153 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_2 m254 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_2 m253 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusRaw2 m100 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_2 m3 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_2 m2 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_2 m1 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootVersion2 m0 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_1 m254 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_1 m253 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusRaw1 m100 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_1 m3 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_1 m2 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_1 m1 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootVersion1 m0 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_0UpperUnknown m2 : 20|4@1+ (1,0) [0|15] ""  Tester
+ SG_ BD68_InternalIndex m153 : 16|16@1+ (1,0) [0|65535] ""  Tester
+ SG_ CommandMarker254 m254 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ CommandMarker253 m253 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootStatic24 m252 : 16|24@1+ (1,0) [0|16777215] ""  Tester
+ SG_ StatusRaw0 m100 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_0 m3 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Mode m2 : 16|4@1+ (1,0) [0|15] ""  Tester
+ SG_ BlockB_0 m1 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootVersion0 m0 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Command M : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Module : 0|8@1+ (1,0) [0|255] ""  Tester
+
+BO_ 1795 ILD_ServiceResponse_Mode6_7: 8 ILD
+ SG_ BD68_Stale99_5 m153 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_5 m254 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_5 m253 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusByte7_FirmwareDependent m100 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_5 m3 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_5 m2 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_5 m1 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppVersion2 m0 : 56|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusCounterMSBXorFlag m100 : 55|1@1+ (1,0) [0|1] ""  Tester
+ SG_ BD68_Stale99_4 m153 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_4 m254 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_4 m253 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusCounterLow7 m100 : 48|7@1+ (1,0) [0|127] ""  Tester
+ SG_ StaleAfter03_4 m3 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_4 m2 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_4 m1 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppVersion1 m0 : 48|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BD68_Stale99_3 m153 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_3 m254 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_3 m253 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppStatic24 m252 : 40|24@1+ (1,0) [0|16777215] ""  Tester
+ SG_ StatusRaw3 m100 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_3 m3 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_3 m2 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_3 m1 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ AppVersion0 m0 : 40|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BD68_Stale99_2 m153 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_2 m254 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_2 m253 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusRaw2 m100 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_2 m3 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_2 m2 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_2 m1 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootVersion2 m0 : 32|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BD68_Stale99_1 m153 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter254_1 m254 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter253_1 m253 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StatusRaw1 m100 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_1 m3 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_1 m2 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockB_1 m1 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootVersion1 m0 : 24|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BlockA_0UpperUnknown m2 : 20|4@1+ (1,0) [0|15] ""  Tester
+ SG_ BD68_Stale99_0 m153 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ CommandMarker254 m254 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ CommandMarker253 m253 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootStatic24 m252 : 16|24@1+ (1,0) [0|16777215] ""  Tester
+ SG_ StatusRaw0 m100 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ StaleAfter03_0 m3 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Mode m2 : 16|4@1+ (1,0) [0|15] ""  Tester
+ SG_ BlockB_0 m1 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ BootVersion0 m0 : 16|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Command M : 8|8@1+ (1,0) [0|255] ""  Tester
+ SG_ Module : 0|8@1+ (1,0) [0|255] ""  Tester
+
+
+
+
+CM_ BO_ 353 "Announcement ID; raw bytes only. No individual payload meanings claimed. 161 is observed on the tested inlet. The tester also labels 164 as an announcement; its eight-byte raw view is provisional and not hardware verified here.";
+CM_ BO_ 356 "Announcement ID; raw bytes only. No individual payload meanings claimed. 161 is observed on the tested inlet. The tester also labels 164 as an announcement; its eight-byte raw view is provisional and not hardware verified here.";
+CM_ BO_ 501 "Contact temperatures, verified formula T_degC = raw/2 - 45. Channel order follows the internal structure. Individual AC phase/neutral and DC polarity assignments are unconfirmed. Not BMW OEM signal names.";
+CM_ SG_ 501 Padding62 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 501 ContactTemperature0 "Valid wire codes 0..500. Code 1023 is NotAvailable; 501..1022 are outside the verified valid range. Generic DBC tools do not enforce these validity rules or payload CRC during decoding. No physical contact name or measurement accuracy is asserted.";
+CM_ SG_ 501 ContactTemperature1 "Valid wire codes 0..500. Code 1023 is NotAvailable; 501..1022 are outside the verified valid range. Generic DBC tools do not enforce these validity rules or payload CRC during decoding. No physical contact name or measurement accuracy is asserted.";
+CM_ SG_ 501 ContactTemperature3 "Valid wire codes 0..500. Code 1023 is NotAvailable; 501..1022 are outside the verified valid range. Generic DBC tools do not enforce these validity rules or payload CRC during decoding. No physical contact name or measurement accuracy is asserted.";
+CM_ SG_ 501 ContactTemperature2 "Valid wire codes 0..500. Code 1023 is NotAvailable; 501..1022 are outside the verified valid range. Generic DBC tools do not enforce these validity rules or payload CRC during decoding. No physical contact name or measurement accuracy is asserted.";
+CM_ SG_ 501 Padding16 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 501 CRC8 "CRC8 poly1D init00 MSB first xorout00 over 2B 00 plus bytes1..DLC-1; DBC does not validate CRC.";
+CM_ BO_ 507 "Contact temperatures, verified formula T_degC = raw/2 - 45. Channel order follows the internal structure. Individual AC phase/neutral and DC polarity assignments are unconfirmed. Not BMW OEM signal names.";
+CM_ SG_ 507 ContactTemperature0 "Valid wire codes 0..500. Code 1023 is NotAvailable; 501..1022 are outside the verified valid range. Generic DBC tools do not enforce these validity rules or payload CRC during decoding. No physical contact name or measurement accuracy is asserted.";
+CM_ SG_ 507 Padding26 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 507 ContactTemperature1 "Valid wire codes 0..500. Code 1023 is NotAvailable; 501..1022 are outside the verified valid range. Generic DBC tools do not enforce these validity rules or payload CRC during decoding. No physical contact name or measurement accuracy is asserted.";
+CM_ SG_ 507 CRC8 "CRC8 poly1D init00 MSB first xorout00 over 2B 00 plus bytes1..DLC-1; DBC does not validate CRC.";
+CM_ BO_ 770 "CCS lock sensor duty and raw history. Byte0 is sensor duty times2; 11 percent was observed unlocked and 60 percent locked. Not mechanical travel. History fields are updated at different times.";
+CM_ SG_ 770 Padding48 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 770 PositionSensorDutyCycle "Valid raw 0..200, 255 invalid; 201..254 outside valid duty range.";
+CM_ BO_ 801 "Motor-B/flap-path raw history. Units and individual field meanings unconfirmed.";
+CM_ SG_ 801 Padding56 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 801 Padding4 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ BO_ 995 "Reception error masks and a separate ADC-derived code, not the flap position. Masks describe incoming command payload checks, not CAN ACK errors.";
+CM_ SG_ 995 Padding20 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ BO_ 1000 "Flap sensor and independent motor result. On the tested inlet SensorCodeRaw/AuxCodeRaw pair 2/2 means OPEN and 3/3 CLOSED; other pairs unconfirmed. Both fields must agree. This does not confirm flap locking. DBC enums cannot enforce pair consistency, payload CRC or format nibble.";
+CM_ SG_ 1000 Padding28 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 1000 AuxCodeRaw "User-confirmed open-closed-open recording: SensorCodeRaw/AuxCodeRaw pair 2/2 = flap open, 3/3 = flap closed. Other pairs unconfirmed. Flap position does not confirm flap locking. DBC enums alone do not check pair consistency or CRC. See BMW_G26_Klappensensor.md.";
+CM_ SG_ 1000 SensorCodeRaw "User-confirmed open-closed-open recording: SensorCodeRaw/AuxCodeRaw pair 2/2 = flap open, 3/3 = flap closed. Other pairs unconfirmed. Flap position does not confirm flap locking. DBC enums alone do not check pair consistency or CRC. See BMW_G26_Klappensensor.md.";
+CM_ SG_ 1000 CRC8 "CRC8 poly1D init00 MSB first xorout00 over 2B 00 plus bytes1..DLC-1; DBC does not validate CRC.";
+CM_ BO_ 1006 "Auxiliary output status/control raw codes; physical feedback meaning unconfirmed.";
+CM_ SG_ 1006 Padding7 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ BO_ 1012 "CCS plug lock feedback correlated on the user setup: byte2 00 unlocked, 11 locked. Other pairs are not confirmed end states. Flags are raw fallback/status fields, not lock indicators. Generic DBC decoding does not validate CRC.";
+CM_ SG_ 1012 Padding28 "Not written by the inspected packer; retained raw, usually FF initialization bits.";
+CM_ SG_ 1012 LockFeedback "Low nibble=sensor code; high nibble=motor result. Only observed pairs 0/0 and 1/1 receive end-state labels. Other raw bytes remain unclassified. Format nibble must be3 and payload CRC must pass.";
+CM_ SG_ 1012 CRC8 "CRC8 poly1D init00 MSB first xorout00 over 2B 00 plus bytes1..DLC-1; DBC does not validate CRC.";
+CM_ BO_ 1794 "OLD97d9/97da and NEWafb7/bd68 003.179.001. Command byte multiplexes payload. Status byte7 is firmware dependent; common file keeps it raw. Command0x99 only NEWbd68. Bytes marked Stale are previous buffer contents, not fresh measurements. Physical units unconfirmed.";
+CM_ SG_ 1794 BD68_Stale99_5 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1794 StatusByte7_FirmwareDependent "Command0x64: OLD bits0=PTS1,1=PTS2,2=PTS0,3=PTS3,bits4..7=0. NEW whole byte=low8 calculated ADC value, physical unit not confirmed. DBC cannot choose OLD/NEW from this CAN payload. Use variant DBC after firmware identification.";
+CM_ SG_ 1794 StatusCounterMSBXorFlag "Source low-byte bit7 XOR nonzero flag; not a confirmed lock-state bit.";
+CM_ SG_ 1794 BD68_Stale99_4 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1794 BD68_Stale99_3 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1794 BD68_Stale99_2 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1794 BD68_InternalIndex "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. 16-bit internal index, physical name and bounds unconfirmed.";
+CM_ SG_ 1794 Mode "Low nibble of block A byte0. Valid stored operating mode 1..7. Physical variant names unknown.";
+CM_ BO_ 1795 "OLD97d9/97da and NEWafb7/bd68 003.179.001. Command byte multiplexes payload. Status byte7 is firmware dependent; common file keeps it raw. Command0x99 only NEWbd68. Bytes marked Stale are previous buffer contents, not fresh measurements. Physical units unconfirmed.";
+CM_ SG_ 1795 BD68_Stale99_5 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1795 StatusByte7_FirmwareDependent "Command0x64: OLD bits0=PTS1,1=PTS2,2=PTS0,3=PTS3,bits4..7=0. NEW whole byte=0. DBC cannot choose OLD/NEW from this CAN payload. Use variant DBC after firmware identification.";
+CM_ SG_ 1795 StatusCounterMSBXorFlag "Source low-byte bit7 XOR nonzero flag; not a confirmed lock-state bit.";
+CM_ SG_ 1795 BD68_Stale99_4 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1795 BD68_Stale99_3 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1795 BD68_Stale99_2 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1795 BD68_Stale99_1 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1795 BD68_Stale99_0 "Only command0x99 in NEWbd68; OLD and NEWafb7 have no such reply branch. Stale buffer byte, not newly generated response data.";
+CM_ SG_ 1795 Mode "Low nibble of block A byte0. Valid stored operating mode 1..7. Physical variant names unknown.";
+
+
+
+VAL_ 501 ContactTemperature0 1023 "NotAvailable" ;
+VAL_ 501 ContactTemperature1 1023 "NotAvailable" ;
+VAL_ 501 ContactTemperature3 1023 "NotAvailable" ;
+VAL_ 501 ContactTemperature2 1023 "NotAvailable" ;
+VAL_ 501 FormatNibble 7 "RequiredValue" ;
+VAL_ 507 ContactTemperature0 1023 "NotAvailable" ;
+VAL_ 507 ContactTemperature1 1023 "NotAvailable" ;
+VAL_ 507 FormatNibble 9 "RequiredValue" ;
+VAL_ 770 PositionSensorDutyCycle 255 "NotAvailable" ;
+VAL_ 1000 AuxCodeRaw 2 "FlapOpen" 3 "FlapClosed" ;
+VAL_ 1000 SensorCodeRaw 2 "FlapOpen" 3 "FlapClosed" ;
+VAL_ 1000 FormatNibble 1 "RequiredValue" ;
+VAL_ 1012 LockFeedback 0 "Unlocked" 17 "Locked" ;
+VAL_ 1012 FormatNibble 3 "RequiredValue" ;
+VAL_ 1794 Command 0 "ReadVersions" 1 "ReadBlockB" 2 "ReadBlockA" 3 "OLD_Reset_NEW_ReplyOnly" 100 "ReadStatus" 153 "BD68_ReadInternalIndex" 252 "ReadStatic24" 253 "WriteBlockB" 254 "WriteBlockA" ;
+VAL_ 1795 Command 0 "ReadVersions" 1 "ReadBlockB" 2 "ReadBlockA" 3 "OLD_Reset_NEW_ReplyOnly" 100 "ReadStatus" 153 "BD68_ReadInternalIndex" 252 "ReadStatic24" 253 "WriteBlockB" 254 "WriteBlockA" ;
+
+
+

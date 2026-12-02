@@ -1,0 +1,166 @@
+VERSION "BMW i4 G26 charging inlet; SWFK003.179.001; community reconstruction; 2026-10-15"
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Tester ILD
+
+
+BO_ 350 ILD_CommunicationRequest: 8 Tester
+ SG_ IgnoredByILD_Byte7 : 56|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_Byte6 : 48|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_Byte5 : 40|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_Byte4 : 32|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_Byte3 : 24|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_Byte2 : 16|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_Byte1 : 8|8@1+ (1,0) [0|255] ""  ILD
+ SG_ IgnoredByILD_High4 : 4|4@1+ (1,0) [0|15] ""  ILD
+ SG_ CommState : 2|2@1+ (1,0) [0|3] ""  ILD
+ SG_ IgnoredByILD_Low2 : 0|2@1+ (1,0) [0|3] ""  ILD
+
+BO_ 500 ILD_FlapLockRequest_Mode1_5: 8 Tester
+ SG_ UnknownByte7 : 56|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte6 : 48|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte5 : 40|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte4Upper : 36|4@1+ (1,0) [0|15] ""  ILD
+ SG_ MotorCommand : 32|4@1+ (1,0) [0|15] ""  ILD
+ SG_ BrakeLimitTicks : 24|8@1+ (10,0) [0|2550] "ticks"  ILD
+ SG_ DriveLimitTicks : 16|8@1+ (10,0) [0|2550] "ticks"  ILD
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  ILD
+ SG_ Counter : 8|4@1+ (1,0) [0|15] ""  ILD
+ SG_ CRC : 0|8@1+ (1,0) [0|255] ""  ILD
+
+BO_ 503 ILD_FlapLockRequest_Mode6_7: 8 Tester
+ SG_ UnknownByte7 : 56|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte6 : 48|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte5 : 40|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte4Upper : 36|4@1+ (1,0) [0|15] ""  ILD
+ SG_ MotorCommand : 32|4@1+ (1,0) [0|15] ""  ILD
+ SG_ BrakeLimitTicks : 24|8@1+ (10,0) [0|2550] "ticks"  ILD
+ SG_ DriveLimitTicks : 16|8@1+ (10,0) [0|2550] "ticks"  ILD
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  ILD
+ SG_ Counter : 8|4@1+ (1,0) [0|15] ""  ILD
+ SG_ CRC : 0|8@1+ (1,0) [0|255] ""  ILD
+
+BO_ 506 ILD_LightRequest: 8 Tester
+ SG_ UnknownTail : 44|20@1+ (1,0) [0|1048575] ""  ILD
+ SG_ AuxControl_Mode6_7 : 42|2@1+ (1,0) [0|3] ""  ILD
+ SG_ AuxControl_Mode1_5 : 40|2@1+ (1,0) [0|3] ""  ILD
+ SG_ TripleControl_Mode6_7 : 38|2@1+ (1,0) [0|3] ""  ILD
+ SG_ TripleControl_Mode1_5 : 36|2@1+ (1,0) [0|3] ""  ILD
+ SG_ PWM3Raw : 24|12@1+ (1,0) [0|4095] ""  ILD
+ SG_ PWM2Raw : 12|12@1+ (1,0) [0|4095] ""  ILD
+ SG_ PWM1Raw : 0|12@1+ (1,0) [0|4095] ""  ILD
+
+BO_ 509 ILD_CCSLockRequest: 4 Tester
+ SG_ UnknownByte3 : 24|8@1+ (1,0) [0|255] ""  ILD
+ SG_ UnknownByte2Upper : 20|4@1+ (1,0) [0|15] ""  ILD
+ SG_ MotorCommand : 16|4@1+ (1,0) [0|15] ""  ILD
+ SG_ FormatNibble : 12|4@1+ (1,0) [0|15] ""  ILD
+ SG_ Counter : 8|4@1+ (1,0) [0|15] ""  ILD
+ SG_ CRC8 : 0|8@1+ (1,0) [0|255] ""  ILD
+
+BO_ 1792 ILD_ServiceRequest: 8 Tester
+ SG_ Parameter5 : 56|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Parameter4 : 48|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Parameter3 : 40|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Parameter2 : 32|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Parameter1 : 24|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Parameter0 : 16|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Command : 8|8@1+ (1,0) [0|255] ""  ILD
+ SG_ Target : 0|8@1+ (1,0) [0|255] ""  ILD
+
+
+
+
+CM_ BO_ 350 "One extracted 2-bit field; DLC must be 8 for classical CAN. Other fields ignored by this ILD decoder, OEM meanings unknown. No application payload CRC/counter checked. NOT a proven physical wakeup or direct unlock.";
+CM_ SG_ 350 IgnoredByILD_Byte7 "Wire layout identical OLD/NEW. Application side effects differ; see source report. Other OEM meanings unknown.";
+CM_ SG_ 350 CommState "Functional names, not BMW labels. 1 enables normal TX and resets timeout; 2 disables and resets timeout; 0/3 do neither. Stored state also affects downstream fallback conditions. See report.";
+CM_ BO_ 500 "Exact DLC 8. Flap lock: direction 1 assigned to unlock and direction 2 to lock at user request; this direction assignment has not received a separate hardware confirmation. Modes 1..5.";
+CM_ SG_ 500 UnknownByte7 "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 500 UnknownByte6 "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 500 UnknownByte5 "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 500 UnknownByte4Upper "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 500 MotorCommand "Flap lock: direction 1 assigned to unlock and direction 2 to lock at user request; this direction assignment has not received a separate hardware confirmation. 1/2 start opposing electrical directions only when state/interlock permits and requested command differs from last handled command. 0 is NOT immediate stop. Other enums denote no explicit start branch.";
+CM_ SG_ 500 BrakeLimitTicks "Raw byte3 times10 internal ticks for following phase. Brake is electrical interpretation of both control outputs high.";
+CM_ SG_ 500 DriveLimitTicks "Raw byte2 times10 internal ticks. Millisecond conversion not confirmed.";
+CM_ SG_ 500 FormatNibble "Must equal4. Not an optional command field.";
+CM_ SG_ 500 Counter "4bit counter. Changed value clears repeat count; two additional unchanged repeats allowed, third rejected. Counter alone does not retrigger same motor command.";
+CM_ SG_ 500 CRC "CRC8 poly1D init00 refin/out false xorout00 over 2B 00 + payload bytes1..7. DBC does not compute/validate it. Offline builder included.";
+CM_ BO_ 503 "Exact DLC 8. Flap lock: direction 1 assigned to unlock and direction 2 to lock at user request; this direction assignment has not received a separate hardware confirmation. Modes 6..7.";
+CM_ SG_ 503 UnknownByte7 "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 503 UnknownByte6 "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 503 UnknownByte5 "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 503 UnknownByte4Upper "Not extracted as application field by examined decoder. Included in CRC; unknown OEM meaning.";
+CM_ SG_ 503 MotorCommand "Flap lock: direction 1 assigned to unlock and direction 2 to lock at user request; this direction assignment has not received a separate hardware confirmation. 1/2 start opposing electrical directions only when state/interlock permits and requested command differs from last handled command. 0 is NOT immediate stop. Other enums denote no explicit start branch.";
+CM_ SG_ 503 BrakeLimitTicks "Raw byte3 times10 internal ticks for following phase. Brake is electrical interpretation of both control outputs high.";
+CM_ SG_ 503 DriveLimitTicks "Raw byte2 times10 internal ticks. Millisecond conversion not confirmed.";
+CM_ SG_ 503 FormatNibble "Must equal5. Not an optional command field.";
+CM_ SG_ 503 Counter "4bit counter. Changed value clears repeat count; two additional unchanged repeats allowed, third rejected. Counter alone does not retrigger same motor command.";
+CM_ SG_ 503 CRC "CRC8 poly1D init00 refin/out false xorout00 over 2B 00 + payload bytes1..7. DBC does not compute/validate it. Offline builder included.";
+CM_ BO_ 506 "No CRC, alive-counter or format-nibble validation in examined decoder. Length check is >=8; classic CAN payload8. Modes1..7. Three PWM channels plus extra output; colors/physical pin assignment unknown.";
+CM_ SG_ 506 UnknownTail "20bits not individually extracted by examined decoder; OEM meaning unknown.";
+CM_ SG_ 506 AuxControl_Mode6_7 "Selected only in named mode range. 2/3 invoke no output function in handler; other monitoring remains active.";
+CM_ SG_ 506 AuxControl_Mode1_5 "Selected only in named mode range. 2/3 invoke no output function in handler; other monitoring remains active.";
+CM_ SG_ 506 TripleControl_Mode6_7 "Selected only in named mode range. 2/3 invoke no output function in handler; other monitoring remains active.";
+CM_ SG_ 506 TripleControl_Mode1_5 "Selected only in named mode range. 2/3 invoke no output function in handler; other monitoring remains active.";
+CM_ SG_ 506 PWM3Raw "Unsigned12bit wire raw; clipped to1023 before output. Channel number is software order, not confirmed LED color. TripleControl=1 applies values.";
+CM_ SG_ 506 PWM2Raw "Unsigned12bit wire raw; clipped to1023 before output. Channel number is software order, not confirmed LED color. TripleControl=1 applies values.";
+CM_ SG_ 506 PWM1Raw "Unsigned12bit wire raw; clipped to1023 before output. Channel number is software order, not confirmed LED color. TripleControl=1 applies values.";
+CM_ BO_ 509 "Exact DLC 4. CCS plug lock: direction 1 unlocks, direction 2 locks; confirmed on the user setup. Modes 1..5.";
+CM_ SG_ 509 UnknownByte3 "Not individually extracted by this decoder, but included in CRC.";
+CM_ SG_ 509 UnknownByte2Upper "Not individually extracted by this decoder, but included in CRC.";
+CM_ SG_ 509 MotorCommand "CCS plug lock: direction 1 unlocks, direction 2 locks; confirmed on the user setup. 0 does not immediately stop active movement. Starts require changed command, idle motor, other motor idle and cleared blocking flag.";
+CM_ SG_ 509 FormatNibble "Must be 6.";
+CM_ SG_ 509 Counter "Any changed nibble clears repeat counter; unchanged counter rejected after two additional repeats.";
+CM_ SG_ 509 CRC8 "CRC8 poly 0x1D init 0 xorout 0 MSB-first over 2B 00 and bytes 1..3; DBC does not validate CRC.";
+CM_ BO_ 1792 "Proprietary service request, no application CRC/counter. Target02 modes1..5; Target03 modes6..7; FF broadcast. Command03 resets OLD but only requests reply in NEW; FD/FE write configuration. FE Parameter0 bits0..3=configured mode1..7, bits4..7 unknown. No proven physical wakeup or direct unlock.";
+
+
+
+VAL_ 350 CommState 0 "Hold0" 1 "EnableTX" 2 "DisableTX" 3 "Hold3" ;
+VAL_ 500 MotorCommand 0 "NoNewDrive_NotImmediateStop" 1 "Unlock" 2 "Lock" 3 "NoStartBranch3" 4 "NoStartBranch4" 5 "NoStartBranch5" 6 "NoStartBranch6" 7 "NoStartBranch7" 8 "NoStartBranch8" 9 "NoStartBranch9" 10 "NoStartBranch10" 11 "NoStartBranch11" 12 "NoStartBranch12" 13 "NoStartBranch13" 14 "NoStartBranch14" 15 "NoStartBranch15" ;
+VAL_ 500 FormatNibble 4 "RequiredValue" ;
+VAL_ 503 MotorCommand 0 "NoNewDrive_NotImmediateStop" 1 "Unlock" 2 "Lock" 3 "NoStartBranch3" 4 "NoStartBranch4" 5 "NoStartBranch5" 6 "NoStartBranch6" 7 "NoStartBranch7" 8 "NoStartBranch8" 9 "NoStartBranch9" 10 "NoStartBranch10" 11 "NoStartBranch11" 12 "NoStartBranch12" 13 "NoStartBranch13" 14 "NoStartBranch14" 15 "NoStartBranch15" ;
+VAL_ 503 FormatNibble 5 "RequiredValue" ;
+VAL_ 506 AuxControl_Mode6_7 0 "Off" 1 "On" 2 "NoWrite2" 3 "NoWrite3" ;
+VAL_ 506 AuxControl_Mode1_5 0 "Off" 1 "On" 2 "NoWrite2" 3 "NoWrite3" ;
+VAL_ 506 TripleControl_Mode6_7 0 "Off" 1 "On" 2 "NoWrite2" 3 "NoWrite3" ;
+VAL_ 506 TripleControl_Mode1_5 0 "Off" 1 "On" 2 "NoWrite2" 3 "NoWrite3" ;
+VAL_ 509 MotorCommand 0 "NoNewDrive_NotImmediateStop" 1 "Unlock" 2 "Lock" 3 "NoStartBranch3" 4 "NoStartBranch4" 5 "NoStartBranch5" 6 "NoStartBranch6" 7 "NoStartBranch7" 8 "NoStartBranch8" 9 "NoStartBranch9" 10 "NoStartBranch10" 11 "NoStartBranch11" 12 "NoStartBranch12" 13 "NoStartBranch13" 14 "NoStartBranch14" 15 "NoStartBranch15" ;
+VAL_ 509 FormatNibble 6 "RequiredValue" ;
+VAL_ 1792 Command 0 "ReadVersions" 1 "ReadBlockB" 2 "ReadBlockA" 3 "OLD_Reset_NEW_ReplyOnly" 100 "ReadStatus" 153 "BD68_ReadInternalIndex" 252 "ReadStatic24" 253 "WriteBlockB" 254 "WriteBlockA" ;
+VAL_ 1792 Target 2 "Mode1to5" 3 "Mode6to7" 255 "Broadcast" ;
+
+
+

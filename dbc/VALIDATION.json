@@ -1,0 +1,56 @@
+{
+  "publication_date": "2026-10-29",
+  "dbc_revision": "2026-10-15",
+  "cantools_version": "45.0.0",
+  "files": [
+    {
+      "file": "BMW_i4_G26_ChargingInlet.dbc",
+      "sha256": "7788b6cd7cc97f7ac676c19d0b0e24f57ddb3c851038d1cff1c76e95ad4e1610",
+      "messages": 18,
+      "signals": 228,
+      "strict_parse": "passed"
+    },
+    {
+      "file": "BMW_i4_G26_Commands.dbc",
+      "sha256": "9ee4ffeb8b5d5c756c280cd14fc5ade6c4396f5707b7921def388960c81fbc28",
+      "messages": 6,
+      "signals": 52,
+      "strict_parse": "passed"
+    },
+    {
+      "file": "BMW_i4_G26_Feedback.dbc",
+      "sha256": "0156b64ab7a1d7c23f959b134a3d28a9cf94ca3c5ab7d6bb43fd2da7f7174d75",
+      "messages": 12,
+      "signals": 176,
+      "strict_parse": "passed"
+    }
+  ],
+  "unchanged_combined_dbc": "passed",
+  "original_regression_suite_rerun": {
+    "dbc": "BMW_i4_G26_ChargingInlet.dbc",
+    "sha256": "7788b6cd7cc97f7ac676c19d0b0e24f57ddb3c851038d1cff1c76e95ad4e1610",
+    "cantools_version": "45.0.0",
+    "strict_parse": "passed",
+    "messages": 18,
+    "signals": 228,
+    "original_bit_coverage_all_mux_branches": "passed",
+    "captured_frame_and_enum_checks": "passed",
+    "random_payload_roundtrips": 4352,
+    "reproducible_generation": "passed",
+    "savvycan_gui_test": false
+  },
+  "subset_signal_definitions_equal_combined": "passed",
+  "subsets_disjoint_and_complete": "passed",
+  "subset_full_bit_coverage_all_mux_branches": "passed",
+  "subset_random_payload_roundtrips": 4352,
+  "unique_documentation_frames_checked": 28,
+  "documentation_frame_dlc_crc_format_and_decode": "passed",
+  "lighting_example_semantics": "passed",
+  "captured_protected_frames_crc_format_checks": 11,
+  "single_bit_error_rejections": 488,
+  "wrong_length_and_crc_valid_wrong_format_rejections": "passed",
+  "relative_markdown_file_links_checked": 37,
+  "new_hardware_test": false,
+  "savvycan_gui_test": false,
+  "checks_location": "Local publication workspace; test scripts are not distributed."
+}
