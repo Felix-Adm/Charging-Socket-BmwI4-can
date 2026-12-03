@@ -1,36 +1,38 @@
-# Validierung der Veröffentlichung
+# Publication validation
 
-[Zur Übersicht](../README.md) · [Prüfbericht mit SHA256](../dbc/VALIDATION.json)
+**English** | [Deutsch](de/VALIDATION.md)
 
-Prüfstand: 29.10.2026, Python 3.10 und cantools 45.0.0. Alle Prüfungen sind offline. Es wurde weder ein neuer Hardwareversuch noch ein Import über die SavvyCAN-GUI durchgeführt.
+[Overview](../README.md) · [Validation report with SHA256](../dbc/VALIDATION.json)
 
-## Herkunft der DBCs
+Validation baseline: 2026-10-29, Python 3.10 and cantools 45.0.0. All checks were offline. Neither a new hardware test nor an import through the SavvyCAN GUI was performed.
 
-Die Gesamt-DBC wurde byteidentisch aus dem lokalen Ursprungsprojekt übernommen. Ihre SHA256 ist:
+## DBC provenance
+
+The combined DBC was copied byte-for-byte from the original local project. Its SHA256 is:
 
 ```text
 7788b6cd7cc97f7ac676c19d0b0e24f57ddb3c851038d1cff1c76e95ad4e1610
 ```
 
-Die Befehls- und Rückmeldungs-DBCs wurden aus dieser Gesamt-DBC getrennt. Die sechs Befehls-IDs sind `15E`, `1F4`, `1F7`, `1FA`, `1FD`, `700`; alle übrigen zwölf IDs bilden die Rückmeldungs-DBC. Die Signaldefinitionen einschließlich Skalierungen, Enums, Kommentare und Multiplexer sind identisch mit der Gesamt-DBC. Die beiden Teilmengen sind disjunkt und zusammen vollständig.
+The command and feedback DBCs were split from this combined DBC. The six command IDs are `15E`, `1F4`, `1F7`, `1FA`, `1FD`, and `700`; the remaining twelve IDs form the feedback DBC. Signal definitions, including scaling, enums, comments, and multiplexers, are identical to the combined DBC. The two subsets are disjoint and together cover the complete database.
 
-Ein im Versionsheader der DBC weiterhin sichtbares Datum 15.10.2026 bezeichnet den Stand der Signaldefinitionen, nicht das Datum dieser Veröffentlichung. Die SHA256 jedes ausgelieferten DBC-Artefakts steht im maschinellen Prüfbericht.
+The date 2026-10-15, still visible in the DBC version header, identifies the revision of the signal definitions, not the date of this publication. The SHA256 of each distributed DBC artifact is listed in the machine-readable validation report.
 
-## Ausgeführte Prüfungen
+## Checks performed
 
-- Alle drei DBCs strikt mit cantools geladen: keine überlappenden Signale oder außerhalb der Payload liegenden Bitfelder.
-- Die ursprüngliche DBC-Regressionssuite in einer lokalen Arbeitskopie erneut ausgeführt: Vergleich mit den beiden ursprünglichen Command-/RX-Datenbanken, vollständige Bitabdeckung je Service-Multiplexerzweig, Messframes, Enums und reproduzierbare Erzeugung der Gesamt-DBC.
-- 4.352 deterministische Rohdaten-Decode-/Encode-Roundtrips für die Gesamt-DBC; weitere 4.352 für die getrennten DBCs einschließlich Vergleich mit der Gesamt-DBC.
-- Alle vollständigen `ID#HEXBYTES`-Beispiele in den Markdown-Dateien auf Länge und Dekodierbarkeit geprüft; bei geschützten Nachrichten zusätzlich auf Formatkennung und CRC.
-- Die sechs Beleuchtungsbeispiele auf Intensitäten, aktive Modussteuerfelder, Aux aus und unveränderte alternative Modusgruppe geprüft.
-- Elf dokumentierte geschützte Messframes auf CRC und Format geprüft; sämtliche einzelnen Bitfehler dieser Frames sowie falsche Länge und falsche Formatkennung bei neu berechneter CRC abgewiesen.
-- Relative Dateilinks in den Markdown-Dokumenten auf vorhandene Ziele geprüft; Veröffentlichungsdateien auf die Typen Markdown, DBC und JSON begrenzt.
+- Loaded all three DBCs in strict mode with cantools: no overlapping signals or bit fields extending beyond the payload.
+- Reran the original DBC regression suite in a local working copy: comparison with the two original command/RX databases, full bit coverage for each service multiplexer branch, captured frames, enums, and reproducible generation of the combined DBC.
+- Performed 4,352 deterministic raw-data decode/encode roundtrips for the combined DBC, plus another 4,352 for the split DBCs, including comparison with the combined DBC.
+- Checked all complete `ID#HEXBYTES` examples in the Markdown files for length and decodability; also checked the format identifier and CRC for protected messages.
+- Checked the six lighting examples for intensities, active mode control fields, auxiliary output off, and the alternative mode group left unchanged.
+- Checked eleven documented protected captured frames for CRC and format; rejected every single-bit error in these frames, as well as incorrect lengths and incorrect format identifiers with recalculated CRCs.
+- Checked relative file links in the Markdown documents for existing targets; limited publication files to Markdown, DBC, and JSON.
 
-Diese Prüfungen verwenden lokale Testwerkzeuge, die nicht veröffentlicht werden. Der Prüfbericht dokumentiert das Ergebnis; er fügt einer DBC keine automatische CRC- oder Gültigkeitsprüfung hinzu. Zufällige Raw-Roundtrips prüfen die Erhaltung aller Bits, nicht die physikalische Sinnhaftigkeit zufälliger Daten.
+These checks use local test tools that are not published. The validation report records the results; it does not add automatic CRC or validity checks to a DBC. Random raw-data roundtrips check preservation of all bits, not whether random data is physically meaningful.
 
-## Unabhängige Prüfung der Dateien
+## Independent file checks
 
-Mit cantools 45.0.0 lässt sich eine strikte Parserprüfung durchführen. Dieses kurze Python-Beispiel dient nur zum Prüfen der Datenbanken und sendet keine CAN-Frames:
+You can perform a strict parser check with cantools 45.0.0. This short Python example only checks the databases and does not transmit any CAN frames:
 
 ```python
 from pathlib import Path
@@ -41,6 +43,6 @@ for path in sorted(Path("dbc").glob("*.dbc")):
     print(path.name, len(db.messages), sum(len(m.signals) for m in db.messages))
 ```
 
-Danach können die dokumentierten Rohframes im eigenen CAN-Werkzeug dekodiert werden. Geeignete Vergleichswerte sind `1F5#B070FF24934C32C9` (viermal 28,5 °C), `3F4#503911F4` (verriegelt) und `3E8#3D1803F3FFFFFFFF` (Klappe geschlossen, Sensor-/Zusatzcode 3/3).
+You can then decode the documented raw frames in your own CAN tool. Useful reference values are `1F5#B070FF24934C32C9` (four values of 28.5 °C), `3F4#503911F4` (locked), and `3E8#3D1803F3FFFFFFFF` (flap closed, sensor/additional-code pair 3/3).
 
-Nicht durch diese Tests belegt sind die vollständige Hardwarekompatibilität, Messgenauigkeit, mechanischen Zeitgrenzen, fehlenden Kontaktzuordnungen oder ein vollständiger Ladeablauf. Die beobachteten Endlagen gelten für den beschriebenen Versuchsaufbau.
+These tests do not establish full hardware compatibility, measurement accuracy, mechanical timing limits, missing contact assignments, or a complete charging sequence. The observed end positions apply to the test setup described.

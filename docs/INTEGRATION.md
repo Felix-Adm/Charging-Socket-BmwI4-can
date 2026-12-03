@@ -1,85 +1,87 @@
-# Integration in ein eigenes Steuergerät
+# Integration with your own controller
 
-[Zur Übersicht](../README.md) · [CAN-Protokoll](CAN_PROTOCOL.md)
+**English** | [Deutsch](de/INTEGRATION.md)
 
-## Hardware und Geltungsbereich
+[Overview](../README.md) · [CAN protocol](CAN_PROTOCOL.md)
 
-Die Versuche liefen mit einer BMW-i4/G26-Ladedose.
+## Hardware and scope
 
-Für die eigene Integration werden ein Classical-CAN-Controller, ein geeigneter CAN-Transceiver, gemeinsame Signalmasse und eine zum Aufbau passende Busterminierung benötigt. CAN-H und CAN-L gehören an den Transceiver. Versorgung und Steckerbelegung der konkreten Dose müssen bekannt sein: Die Projektunterlagen liefern keinen vollständig verifizierten äußeren Pinplan, keine abgesicherte Versorgungsspezifikation und keine Aussage über vorhandene interne Abschlusswiderstände. MCU-Portnamen aus der Analyse sind keine Stecker-Pinnummern.
+The tests used a BMW i4 / G26 charging socket.
 
-| Einstellung | Wert im Versuchsaufbau |
+For your own integration, you need a Classical CAN controller, a suitable CAN transceiver, a common signal ground, and bus termination appropriate for your setup. Connect CAN-H and CAN-L to the transceiver. The power supply requirements and connector pinout of the specific socket must be known: the project documentation does not provide a fully verified external pinout, a confirmed power supply specification, or information on any internal termination resistors. MCU port names from the analysis are not connector pin numbers.
+
+| Setting | Value used in the test setup |
 | --- | --- |
-| CAN-Typ | Classical CAN, Datenframes |
-| Bitrate | 500.000 bit/s |
-| Identifier | 11 Bit, nicht Extended |
-| Datenlänge | Exakt nach Nachricht; insbesondere `1FD`/`3F4` = 4, `1FB` = 5 Bytes |
-| Bitnummerierung | LSB0, Intel / little endian |
-| Transport | Direkte CAN-Payloads, kein ISO-TP |
+| CAN type | Classical CAN, data frames |
+| Bit rate | 500,000 bit/s |
+| Identifier | 11-bit, not extended |
+| Data length | Exactly as specified for each message; in particular, `1FD`/`3F4` = 4 bytes, `1FB` = 5 bytes |
+| Bit numbering | LSB0, Intel / little endian |
+| Transport | Direct CAN payloads, no ISO-TP |
 
-Die Konfiguration der Hardware bleibt plattformabhängig. Für das CAN-Anwendungsprotokoll ist kein Teensy erforderlich.
+Hardware configuration depends on the platform. The CAN application protocol does not require a Teensy.
 
-## Kommunikationsstart
+## Starting communication
 
-1. Empfang und Busdiagnose des eigenen CAN-Interfaces aktivieren. Ein ausschließlich passiver Listen-only-Teilnehmer bestätigt auf einem Zweiknotenbus keine Frames mit ACK.
-2. Kommunikationsfreigabe `15E#0400000000000000` wiederholen. Im Versuchsaufbau funktionierten 100 ms. Eine einmalige Freigabe läuft aus; `1FA`, `1FD` oder Serviceanfragen ersetzen diese Freigabe nicht.
-3. Auf zyklische Rückmeldungen und mögliche Ankündigungen `161`/`164` achten. Nicht jede Nachricht ist in jedem Modus vorhanden. Eine fehlende `164` ist für sich kein Kommunikationsfehler.
-4. Version mit `700#FF00000000000000` einzeln abfragen. Eine passende Antwort kommt auf `702` oder `703`, mit Befehlsbyte `00`.
-5. Konfiguration A und B mit `700#FF02000000000000` und `700#FF01000000000000` getrennt lesen und die Rohbytes aufbewahren. Das untere Nibble des ersten A-Datenbytes beschreibt den gespeicherten Modus. Readback allein beweist nach einer Konfigurationsänderung nicht, dass dieser Modus bereits aktiv ist.
-6. Gewünschte Funktion mit passender Nachricht ansteuern und deren Rückmeldung unabhängig auswerten.
+1. Enable reception and bus diagnostics on your CAN interface. On a two-node bus, a purely passive listen-only node does not acknowledge frames with an ACK.
+2. Repeat the communication enable frame `15E#0400000000000000`. An interval of 100 ms worked in the test setup. A one-time enable expires; `1FA`, `1FD`, and service requests do not replace this enable message.
+3. Watch for periodic feedback and possible announcements on `161`/`164`. Not every message is present in every mode. A missing `164` alone does not indicate a communication error.
+4. Query the version separately using `700#FF00000000000000`. A matching response arrives on `702` or `703`, with command byte `00`.
+5. Read configuration blocks A and B separately using `700#FF02000000000000` and `700#FF01000000000000`, and retain the raw bytes. The lower nibble of the first data byte in block A describes the stored mode. After a configuration change, readback alone does not prove that this mode is already active.
+6. Control the desired function using the appropriate message and evaluate its feedback independently.
 
-`ID#HEXBYTES` ist eine kompakte Frame-Notation, kein Programm für eine bestimmte Plattform. Beispiel: `1FD#9B610100` hat vier Datenbytes `9B 61 01 00`. Nicht mit vier zusätzlichen Nullbytes auffüllen.
+`ID#HEXBYTES` is a compact frame notation, not a program for a specific platform. For example, `1FD#9B610100` has four data bytes: `9B 61 01 00`. Do not pad it with four additional zero bytes.
 
-Die allgemeine Sendefreigabe ist kein Ladestrom- oder HV-Freigabesignal. Ein physikalisches Aufwachen durch CAN-Aktivität und die anschließende Auswertung von `15E` sind unterschiedliche Stufen. Eine universelle Wake-up-Sequenz für alle Hardwarevarianten ist nicht belegt; ein erstes Telegramm kann beim Aufwachen noch nicht von der Anwendung verarbeitet werden.
+The general transmission enable is not a charging-current or HV enable signal. Physical wake-up through CAN activity and the subsequent evaluation of `15E` are separate stages. A universal wake-up sequence for all hardware variants has not been established; the application may not yet process the first frame during wake-up.
 
-## Aufgaben der eigenen Anwendung
+## Responsibilities of your application
 
-Die folgende Aufteilung ist eine Integrationsempfehlung, keine rekonstruierte BMW-Gesamtzustandsmaschine:
+The following division of tasks is an integration recommendation, not a reconstructed overall BMW state machine:
 
-| Aufgabe | Umsetzung |
+| Task | Implementation |
 | --- | --- |
-| Kommunikation erhalten | Eigenen periodischen Sender für `15E` führen; 100 ms zunächst als Testparameter behandeln |
-| Motoranforderung erzeugen | Pro benutzter Motor-ID eigenen 4-Bit-Counter führen, Format setzen, Payload-CRC neu bilden |
-| Empfang prüfen | ID, Standard-Datenframe, DLC, vorhandene CRC und Formatkennung prüfen |
-| Aktualität überwachen | Empfangszeit je ID speichern; eigene anwendungsbezogene Frist definieren |
-| Zustände bestimmen | Gültige, aktuelle Sensor-/Ergebnispaare verwenden; uneindeutige Paare als unbekannt behandeln |
-| Service abwickeln | Jeweils nur eine offene Anfrage; Antwort-ID, Modulkennung und Befehlsbyte zuordnen |
-| Busfehler behandeln | Fehlerzähler/Bus-off auswerten, ausstehende TX-Frames begrenzen und keine alten Befehle unkontrolliert nachsenden |
+| Maintain communication | Use a dedicated periodic sender for `15E`; initially treat 100 ms as a test parameter |
+| Generate motor requests | Maintain a separate 4-bit counter for each motor ID in use, set the format, and recalculate the payload CRC |
+| Validate reception | Check the ID, standard data frame type, DLC, and any applicable CRC and format identifier |
+| Monitor freshness | Store the reception time for each ID; define a timeout appropriate for your application |
+| Determine states | Use valid, current sensor/result pairs; treat ambiguous pairs as unknown |
+| Handle service requests | Keep only one request outstanding at a time; match the response ID, module identifier, and command byte |
+| Handle bus errors | Evaluate error counters and bus-off, limit pending TX frames, and prevent uncontrolled retransmission of old commands |
 
-Ein Timeoutwert für das eigene Empfangsmonitoring ist hier bewusst nicht als OEM-Vorgabe angegeben: Vollständige periodische OEM-Sendeintervalle und erlaubte Ausfallzeiten sind nicht vermessen. Ein zuvor empfangenes `Locked` darf nach Kommunikationsverlust nicht unbegrenzt als aktuelle Messung weitergelten. Wiederholte bzw. springende Alive-Werte sollten protokolliert werden; eine lückenlose Empfangsfolge wurde in der bisherigen Anzeige nicht geprüft.
+No timeout for your own reception monitoring is specified here as an OEM requirement: the complete set of periodic OEM transmission intervals and permissible outages has not been measured. A previously received `Locked` state must not remain a current measurement indefinitely after communication is lost. Repeated or jumping alive-counter values should be logged; the display used so far did not check for an uninterrupted reception sequence.
 
-## CCS-Steckerverriegelung
+## CCS connector locking
 
-Für Modi 1–5 ist `1FD` der bestätigte CCS-Motorpfad. Befehl 1 entriegelt, Befehl 2 verriegelt. Beispiel mit Counter 1:
+For modes 1–5, `1FD` is the confirmed CCS motor path. Command 1 unlocks; command 2 locks. Examples with counter 1:
 
-| Anforderung | Frame |
+| Request | Frame |
 | --- | --- |
-| Entriegeln | `1FD#9B610100` |
-| Verriegeln | `1FD#4F610200` |
+| Unlock | `1FD#9B610100` |
+| Lock | `1FD#4F610200` |
 
-Dies sind alternative Einzelbeispiele mit demselben Counter. Bei aufeinanderfolgenden Sendungen den Counter weiterzählen und die CRC neu berechnen. Eine geeignete nächste Verriegelungsanforderung mit Counter 2 ist `1FD#C3620200`. Im Projekt wurden ausgewählte Motoranforderungen zusätzlich alle 100 ms wiederholt.
+These are alternative standalone examples with the same counter. For successive transmissions, increment the counter and recalculate the CRC. A suitable next locking request with counter 2 is `1FD#C3620200`. In the project, selected motor requests were also repeated every 100 ms.
 
-Die erreichte Stellung kommt aus `3F4`: Erst nach gültiger DLC, CRC und Kennung bedeutet Byte 2 `11` verriegelt bzw. `00` entriegelt. Bei anderen Werten bleibt der Zustand unbekannt. `302` ergänzt einen Sensor-Tastgrad, ersetzt diese kombinierte Rückmeldung aber nicht.
+The achieved position is reported by `3F4`: only after validating the DLC, CRC, and format identifier does byte 2 mean locked (`11`) or unlocked (`00`). Other values leave the state unknown. `302` provides an additional sensor duty cycle but does not replace this combined feedback.
 
-Ein anderer Counter startet denselben Motorbefehl nicht erneut. Der interne Motorpfad reagiert im Leerlauf auf einen verarbeiteten Befehlswechsel und weitere Sperr-/Motorbedingungen. Zwei dicht aufeinanderfolgende Befehle `0`, `1` garantieren keinen erneuten Start. Befehl `0`, das Beenden zyklischer Sendungen und Kommunikationssperre sind jeweils **kein bestätigter sofortiger Motorstopp**.
+A different counter does not restart the same motor command. When idle, the internal motor path responds to a processed command change and additional interlock/motor conditions. Two closely spaced commands `0`, `1` do not guarantee a restart. Command `0`, stopping periodic transmissions, and disabling communication are each **not a confirmed immediate motor stop**.
 
-## Klappe und Beleuchtung
+## Flap and lighting
 
-Der Klappenmotorpfad benutzt `1F4` in Modi 1–5 bzw. `1F7` in Modi 6–7. Die DBC-Namen `Unlock` für 1 und `Lock` für 2 wurden im Quellprojekt konventionell vergeben; die mechanische Richtung wurde nicht separat bestätigt. Die beiden IDs adressieren denselben Pfad in verschiedenen Modusgruppen und sollten nicht als zwei unabhängige Motoren behandelt werden.
+The flap motor path uses `1F4` in modes 1–5 and `1F7` in modes 6–7. The DBC names `Unlock` for 1 and `Lock` for 2 were assigned by convention in the source project; the mechanical direction has not been confirmed separately. Both IDs address the same path in different mode groups and should not be treated as two independent motors.
 
-Die gemessene Klappenstellung kommt aus `3E8`: Sensor-/Zusatzcode `2/2` bedeutet offen, `3/3` geschlossen. Das unabhängige Motorergebnis ist nicht Teil dieses Paars. Eine geschlossene Klappe beweist keine verriegelte Klappe.
+The measured flap position comes from `3E8`: a sensor/additional-code pair of `2/2` means open, and `3/3` means closed. The independent motor result is not part of this pair. A closed flap does not prove that the flap is locked.
 
-Für Licht auf `1FA` müssen die zur Modusgruppe passenden Steuerfelder gewählt werden. Ein 12-Bit-Helligkeitswert allein aktiviert die Ausgabe nicht: `TripleControl = 1` übernimmt die drei Werte. Praktische Werte liegen bei 0–1023; höhere Wirewerte werden intern begrenzt. Kanalnummer und RGB-Farbe sind noch nicht zugeordnet. [Feldbelegung und Beispiele](CAN_PROTOCOL.md#beleuchtung-1fa).
+For lighting on `1FA`, select the control fields appropriate for the mode group. A 12-bit brightness value alone does not activate the output: `TripleControl = 1` applies the three values. Practical values are 0–1023; higher wire values are clamped internally. Channel numbers have not yet been mapped to RGB colors. See [field layout and examples](CAN_PROTOCOL.md#lighting-1fa).
 
-## Beenden und Diagnose
+## Shutdown and diagnostics
 
-Zum Beenden zuerst die periodischen Anforderungssender abschalten und bereits wartende Frames berücksichtigen. Für die Kommunikationssperre `15E#0800000000000000` senden. Daraus folgen weder garantierte sofortige Busstille noch eine bestätigte sichere Motorendlage: Ankündigungen können einen gesonderten Sendepfad benutzen, Motoren haben eigene Zustandsmaschinen.
+To shut down, first stop the periodic request senders and account for frames already queued. Send `15E#0800000000000000` to disable communication. This guarantees neither immediate bus silence nor a confirmed safe motor end position: announcements may use a separate transmission path, and the motors have their own state machines.
 
-Bei ausbleibenden Antworten getrennt prüfen:
+If responses are missing, check these stages separately:
 
-- Treiberannahme eines TX-Frames: nur lokal eingereiht.
-- CAN-ACK / tatsächlicher TX-Abschluss: ein aktiver Busteilnehmer bestätigt den korrekten CAN-Empfang; auf einem Mehrknotenbus nicht eindeutig die Dose.
-- ILD-Anwendungsantwort: Freigabe, Modus und Anfrage wurden im passenden Anwendungspfad verarbeitet.
-- Mechanische Rückmeldung: Sensorzustand unabhängig vom Wunschbefehl.
+- Driver acceptance of a TX frame: the frame has only been queued locally.
+- CAN ACK / actual TX completion: an active bus node acknowledges correct CAN reception; on a bus with multiple nodes, this does not uniquely identify the socket.
+- ILD application response: enable state, mode, and request were processed by the appropriate application path.
+- Mechanical feedback: sensor state independent of the requested command.
 
-`3E3` meldet Prüfprobleme empfangener Anwendungstelegramme; seine Masken sind keine CAN-ACK-Fehlerzähler. Falsche Bitrate, Versorgung, Transceiverzustand, Terminierung, fehlende Freigabe und falsche Modusgruppe sind getrennte mögliche Ursachen. Ein Scope-Signal allein belegt keine erfolgreich angenommene Anfrage.
+`3E3` reports validation problems in received application messages; its masks are not CAN ACK error counters. Incorrect bit rate, power supply, transceiver state, termination, missing enable, and the wrong mode group are separate possible causes. An oscilloscope signal alone does not prove that a request was successfully accepted.

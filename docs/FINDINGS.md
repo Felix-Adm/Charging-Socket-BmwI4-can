@@ -1,67 +1,68 @@
-# Erkenntnisse, Messbelege und offene Fragen
+# Findings, measurement evidence, and open questions
 
-[Zur Übersicht](../README.md)
+**English** | [Deutsch](de/FINDINGS.md)
 
-## Herkunft und Aussagekraft
+[Overview](../README.md)
 
-Die Veröffentlichung fasst die Ergebnisse des lokalen Projekts `i4LadedoseCanTeensy32` zusammen. Als Quellen dienen dessen DBCs, Analyseberichte und dokumentierte Nutzerbeobachtungen.
+## Sources and scope of the evidence
 
+This publication summarizes the results of the local project `i4LadedoseCanTeensy32`. Its DBCs, analysis reports, and documented user observations serve as the sources.
 
-## CCS-Verriegelung
+## CCS locking
 
-Die Nutzerbeobachtung ordnet `1FD`, Befehl 1 dem Entriegeln und Befehl 2 dem Verriegeln zu. Die folgenden Rückmeldungen wurden mit den beobachteten Stellungen korreliert:
+User observations associate `1FD`, command 1 with unlocking and command 2 with locking. The following feedback messages were correlated with the observed positions:
 
-| Zustand | Aufgezeichnete `3F4`-Payload | Sensor / Motorergebnis |
+| State | Recorded `3F4` payload | Sensor / motor result |
 | --- | --- | --- |
-| Verriegelt | `50 39 11 F4` | 1 / 1 |
-| Verriegelt | `DA 3E 11 F4` | 1 / 1 |
-| Verriegelt | `D5 34 11 F4` | 1 / 1 |
-| Entriegelt | `AE 3D 00 F4` | 0 / 0 |
-| Entriegelt | `A7 33 00 F4` | 0 / 0 |
-| Entriegelt | `27 38 00 F4` | 0 / 0 |
+| Locked | `50 39 11 F4` | 1 / 1 |
+| Locked | `DA 3E 11 F4` | 1 / 1 |
+| Locked | `D5 34 11 F4` | 1 / 1 |
+| Unlocked | `AE 3D 00 F4` | 0 / 0 |
+| Unlocked | `A7 33 00 F4` | 0 / 0 |
+| Unlocked | `27 38 00 F4` | 0 / 0 |
 
-Die Payload-CRCs passen. Der untere Nibblewert entsteht aus einer Sensorklassifikation, der obere aus dem unabhängigen Motorablauf. Andere Paare sind nicht als Endlagen bestätigt. Zwei zusätzliche Rohflags bleiben im betreffenden Verlauf gleich, obwohl die Verriegelung wechselt.
+The payload CRCs match. The lower nibble comes from a sensor classification, while the upper nibble comes from the independent motor sequence. Other pairs have not been confirmed as end positions. Two additional raw flags remain unchanged in the relevant recording even though the locking state changes.
 
-`302#780000780000FFCF` wurde verriegelt, `302#160000160000FFCF` danach entriegelt beobachtet. Byte 0 entspricht 60 % bzw. 11 % Sensor-Tastgrad. Der Firmwarepfad berechnet ein Pulszeitverhältnis; es ist kein Prozentwert des mechanischen Wegs.
+`302#780000780000FFCF` was observed while locked, followed by `302#160000160000FFCF` while unlocked. Byte 0 corresponds to a sensor duty cycle of 60% and 11%, respectively. The firmware path calculates a pulse-duration ratio; this is not a percentage of mechanical travel.
 
-## Klappenstellung
+## Flap position
 
-Ein erster Versuch bewegte ausschließlich die Klappe und zeigte gemeinsame Wechsel der `3E8`-Sensor-/Zusatzcodes zwischen 2/2 und 3/3. Der unabhängige Motorcode blieb 0. Der zweite Versuch bestätigte ausdrücklich die Folge offen → geschlossen → offen:
+An initial test moved only the flap and showed the `3E8` sensor/additional-code pairs changing together between 2/2 and 3/3. The independent motor code remained 0. A second test explicitly confirmed the sequence open → closed → open:
 
-| Im ursprünglichen Log angezeigte Zeit | `3E8`-Payload | Beobachtung |
+| Time displayed in the original log | `3E8` payload | Observation |
 | --- | --- | --- |
-| 22:12:04.068 | `F7 15 02 F2 FF FF FF FF` | Offen |
-| 22:12:25.124 | `3D 18 03 F3 FF FF FF FF` | Geschlossen |
-| 22:12:29.080 | `C3 10 02 F2 FF FF FF FF` | Wieder offen |
+| 22:12:04.068 | `F7 15 02 F2 FF FF FF FF` | Open |
+| 22:12:25.124 | `3D 18 03 F3 FF FF FF FF` | Closed |
+| 22:12:29.080 | `C3 10 02 F2 FF FF FF FF` | Open again |
 
-Zeitangaben sind unveränderte Logangaben vom 13.10.2026, ohne zusätzliche Zeitzonenzuordnung. Die kompakte Anzeige sammelte pro ID nur den letzten Wert eines Zeitfensters: Diese Zeitpunkte sind keine präzisen mechanischen Bewegungszeiten. Im zweiten Log waren 33 der 37 Klappenstatus-Samples 2/2, vier 3/3. `3F4` blieb bei 0/0 und `302` bei 11 %.
+The timestamps are unchanged log entries from 2026-10-13, with no additional time zone assigned. The compact display collected only the last value per ID within a time window: these timestamps are not precise times of mechanical movement. In the second log, 33 of the 37 flap-status samples were 2/2 and four were 3/3. `3F4` remained at 0/0 and `302` at 11%.
 
-Diese Beobachtung bestätigt die Klappenstellung, weder Klappenverriegelung noch Motor-B-Befehlsrichtung. Die Namen 1=`Unlock` und 2=`Lock` im Klappenmotorpfad sind die im Quellprojekt gewählte Konvention.
+This observation confirms flap position, but neither flap locking nor the direction of motor B commands. The names 1=`Unlock` and 2=`Lock` in the flap motor path are the convention chosen in the source project.
 
-## Temperaturgruppen
+## Temperature groups
 
-Die Wireformel `raw/2 − 45` ist für alle vier analysierten Images belegt. Der dokumentierte BMW-Funktionskontext nennt Temperaturüberwachung der Steckkontakte als ILD-Aufgabe. ADC-Kennlinie und Kalibrierpfade stützen diese Interpretation. Eine unabhängige Referenztemperaturmessung liegt nicht vor.
+The wire formula `raw/2 − 45` is established for all four analyzed images. The documented BMW functional context identifies monitoring the temperatures of the connector contacts as an ILD task. The ADC characteristic and calibration paths support this interpretation. No independent reference temperature measurement is available.
 
-| Aufgezeichneter Frame | Rohwerte in DBC-Kanalreihenfolge | Temperatur |
+| Recorded frame | Raw values in DBC channel order | Temperature |
 | --- | --- | --- |
-| `1F5#B070FF24934C32C9` | 147, 147, 147, 147 | Je 28,5 °C |
-| `1FB#CA9E883C22` | 136, 136 | Je 23,0 °C |
+| `1F5#B070FF24934C32C9` | 147, 147, 147, 147 | 28.5 °C each |
+| `1FB#CA9E883C22` | 136, 136 | 23.0 °C each |
 
-Die OLD-Moduslogik bietet folgende interne Temperaturindices an:
+The OLD mode logic provides the following internal temperature indices:
 
-| Modus | Indices | Daraus abgeleitete, nicht offiziell benannte Gruppe |
+| Mode | Indices | Inferred group, not an official name |
 | ---: | --- | --- |
-| 1 | 2, 5 | Einphasig AC |
-| 2 | 2, 3, 4, 5 | Dreiphasig AC |
-| 3 | 2, 3, 4, 5 | Weitere dreiphasige AC-Variante |
-| 4 | 0, 1, 2, 5 | DC und einphasig AC |
-| 5 | 0, 1, 2, 3, 4, 5 | DC und dreiphasig AC |
-| 6 | 0, 1 | DC-Variante |
-| 7 | 0, 1 | Weitere DC-Variante |
+| 1 | 2, 5 | Single-phase AC |
+| 2 | 2, 3, 4, 5 | Three-phase AC |
+| 3 | 2, 3, 4, 5 | Another three-phase AC variant |
+| 4 | 0, 1, 2, 5 | DC and single-phase AC |
+| 5 | 0, 1, 2, 3, 4, 5 | DC and three-phase AC |
+| 6 | 0, 1 | DC variant |
+| 7 | 0, 1 | Another DC variant |
 
-Die Indexmengen sind Softwarebefunde. Die AC-/DC-Namen sind eine stark gestützte Schlussfolgerung, kein gesicherter BMW-Modusname oder Steckerplan. OLD sendet `1FB` im Scheduler nur in Modi 4/5. Für die Zweiergruppe in Modi 6/7 gibt es einen alternativen Packer `1F8`; diese Nachricht ist **nicht** Bestandteil der veröffentlichten, validierten DBCs. Daraus folgt keine vollständige Abdeckung aller Modi.
+The index sets are findings from the software. The AC/DC names are a strongly supported inference, not confirmed BMW mode names or a connector pinout. In OLD, the scheduler sends `1FB` only in modes 4/5. For the pair of temperatures in modes 6/7, there is an alternative packer for `1F8`; this message is **not** included in the published, validated DBCs. These findings do not establish complete coverage of all modes.
 
-| DBC-Kanal | OLD-Index | OLD-ADC-Eingang |
+| DBC channel | OLD index | OLD ADC input |
 | --- | ---: | --- |
 | `1F5` ContactTemperature0 | 2 | AN7 |
 | `1F5` ContactTemperature1 | 5 | AN4 |
@@ -70,8 +71,6 @@ Die Indexmengen sind Softwarebefunde. Die AC-/DC-Namen sind eine stark gestützt
 | `1FB` ContactTemperature0 | 1 | AN3 |
 | `1FB` ContactTemperature1 | 0 | AN2 |
 
-Die ADC-Eingänge gelten für die untersuchte Platine. Keine dieser Tabellen ordnet L1/L2/L3/N oder DC+/DC− eindeutig zu.
+The ADC inputs apply to the board examined. Neither table uniquely maps the channels to L1/L2/L3/N or DC+/DC−.
 
-
-
-Der im Quellprojekt dokumentierte Funktionskontext beschreibt Pilot und Proxy als zur CCU durchgeschleift. Keiner der rekonstruierten Rohcodes wird deshalb als bestätigtes CP-/PP-Signal benannt. Diese Erkenntnisse ersetzen keine vollständige Ladesteuerung.
+The functional context documented in the source project describes Pilot and Proxy as passed through to the CCU. None of the reconstructed raw codes is therefore labeled as a confirmed CP/PP signal. These findings do not replace a complete charging control system.
